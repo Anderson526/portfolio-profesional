@@ -115,7 +115,7 @@ export const translations = {
         longDescription: 'Plugin to send WordPress emails via SMTP and log every delivery for auditing, diagnostics, and operational validation. Helps monitor notification delivery, errors, and domain reputation without relying on complex manual setups.'
       },
       'maintenance-mode': {
-        title: 'Icontec Maintenance Mode',
+        title: 'Maintenance Mode',
         description: 'Custom maintenance page with scheduling, roles and multilingual support.',
         longDescription: 'Plugin to enable a custom maintenance page with allowed roles, cron scheduling, multilingual support, and visual customization. Ideal for technical maintenance, site launches, or infrastructure changes without interrupting administration.'
       },
@@ -358,7 +358,7 @@ export const translations = {
         longDescription: 'Plugin para enviar correos desde WordPress a través de SMTP y registrar cada envío para auditoría, diagnóstico y validación operativa. Permite controlar la entrega de notificaciones, errores y la reputación del dominio sin depender de configuraciones manuales complejas.'
       },
       'maintenance-mode': {
-        title: 'Icontec Maintenance Mode',
+        title: 'Maintenance Mode',
         description: 'Página de mantenimiento personalizada con programación, roles y soporte multilenguaje.',
         longDescription: 'Plugin para activar una página de mantenimiento personalizada con roles permitidos, programación por cron, soporte multilenguaje y personalización visual. Ideal para mantenimiento técnico, lanzamiento de sitios o cambios de infraestructura sin interrumpir la administración.'
       },
@@ -401,11 +401,11 @@ export type TranslationKey = keyof typeof translations.en
 export function getTranslation(lang: Language, key: string): any {
   const keys = key.split('.')
   let value: any = translations[lang]
-  
+
   for (const k of keys) {
     value = value?.[k]
   }
-  
+
   return value || key
 }
 

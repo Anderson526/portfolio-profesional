@@ -76,7 +76,7 @@ export const SAMPLE_PROJECTS: ProjectType[] = [
   },
   {
     id: 'maintenance-mode',
-    title: 'Icontec Maintenance Mode',
+    title: 'Maintenance Mode',
     description: 'Custom maintenance page with scheduling, roles and multilingual support.',
     longDescription: 'Plugin para activar una página de mantenimiento personalizada con roles permitidos, programación por cron, soporte multilenguaje y personalización visual. Ideal para mantenimiento técnico, lanzamiento de sitios o cambios de infraestructura sin interrumpir la administración.',
     technologies: ['WordPress', 'PHP', 'WP Cron', 'JavaScript', 'CSS', 'Multilanguage'],
@@ -122,13 +122,13 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(null)
   const [projects, setProjects] = useKV<ProjectType[]>('portfolio-projects', [])
   const { t } = useLanguage()
-  
+
   useEffect(() => {
     if (!projects || projects.length === 0) {
       setProjects(SAMPLE_PROJECTS)
     }
   }, [projects, setProjects])
-  
+
   const projectsList = projects || []
 
   return (
@@ -208,7 +208,7 @@ export function Projects() {
                   <h4 className="text-lg font-semibold mb-3">{t('projects.technologiesUsed')}</h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.technologies.map((tech) => (
-                      <Badge 
+                      <Badge
                         key={tech}
                         variant="secondary"
                         className="bg-primary/20 border border-accent/20 text-foreground"
@@ -220,14 +220,14 @@ export function Projects() {
                 </div>
 
                 <div className="flex gap-4 pt-4">
-                  <Button 
+                  <Button
                     className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90"
                     onClick={() => window.open(selectedProject.githubUrl, '_blank')}
                   >
                     <GithubLogo size={20} weight="fill" className="mr-2" />
                     {t('projects.viewCode')}
                   </Button>
-                  <Button 
+                  <Button
                     variant="outline"
                     className="flex-1 border-accent/50 hover:bg-accent/10"
                     onClick={() => window.open(selectedProject.liveUrl, '_blank')}
