@@ -5,6 +5,7 @@ import { CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/hooks/use-language'
+import { translateOrFallback } from '@/lib/i18n'
 
 export interface Project {
   id: string
@@ -26,8 +27,8 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index, isInView = true, onClick }: ProjectCardProps) {
   const { t } = useLanguage()
-  const localizedTitle = t(`projectsData.${project.id}.title`) || project.title
-  const localizedDescription = t(`projectsData.${project.id}.description`) || project.description
+  const localizedTitle = translateOrFallback(t, `projectsData.${project.id}.title`, project.title)
+  const localizedDescription = translateOrFallback(t, `projectsData.${project.id}.description`, project.description)
   
   return (
     <motion.div

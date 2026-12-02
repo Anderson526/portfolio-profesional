@@ -83,6 +83,56 @@ export const translations = {
         title: 'E-Commerce Platform for Icontec',
         description: 'A modern, full-featured online marketplace with real-time inventory and payment processing.',
         longDescription: 'Built a comprehensive e-commerce solution featuring real-time inventory management, secure payment processing with Stripe, advanced search and filtering, order tracking, and an admin dashboard.'
+      },
+      'custom-admin': {
+        title: 'Custom Admin & White Label',
+        description: 'White-label WordPress admin panel with role-based customizations and login branding.',
+        longDescription: 'Plugin to customize the WordPress admin experience with white-label branding, custom login screen, role-based menu hiding, and visual panel adjustments. Designed for clients who need a more professional, private, and brand-aligned environment.'
+      },
+      'cpt-builder': {
+        title: 'Easy CPT & Taxonomy Builder',
+        description: 'Visual tool to create custom post types and taxonomies without writing custom code.',
+        longDescription: 'Visual system to create Custom Post Types, taxonomies, and content configurations in WordPress without relying on manual snippets. Streamlines development for sites with complex structures and simplifies management for non-technical clients.'
+      },
+      'performance': {
+        title: 'Smart Performance & Optimizer',
+        description: 'Performance plugin for lazy loading, script control and database cleanup.',
+        longDescription: 'WordPress optimization plugin with video and iframe lazy loading, unnecessary script control, and safe database cleanup. Designed to improve load times and keep the site lightweight without affecting user experience.'
+      },
+      'security': {
+        title: 'Core Security & Login Protector',
+        description: 'Security hardening plugin to protect login, hide access URLs and block brute-force attempts.',
+        longDescription: 'WordPress security plugin focused on hardening the site baseline: hiding the login URL, blocking user enumeration, mitigating brute-force attacks, and strengthening admin access protection with simple, effective measures.'
+      },
+      'seo': {
+        title: 'Simple SEO & Meta Manager',
+        description: 'SEO plugin for managing titles, meta descriptions and Open Graph tags from the editor.',
+        longDescription: 'Tool for managing on-page SEO in WordPress directly from the block editor: SEO titles, meta descriptions, Open Graph, and Twitter Cards. Enables control over basic positioning and content previews without adding editorial complexity.'
+      },
+      'smtp-mailer': {
+        title: 'SMTP & Email Logger',
+        description: 'SMTP delivery and email logging tool for WordPress mail reliability and monitoring.',
+        longDescription: 'Plugin to send WordPress emails via SMTP and log every delivery for auditing, diagnostics, and operational validation. Helps monitor notification delivery, errors, and domain reputation without relying on complex manual setups.'
+      },
+      'maintenance-mode': {
+        title: 'Icontec Maintenance Mode',
+        description: 'Custom maintenance page with scheduling, roles and multilingual support.',
+        longDescription: 'Plugin to enable a custom maintenance page with allowed roles, cron scheduling, multilingual support, and visual customization. Ideal for technical maintenance, site launches, or infrastructure changes without interrupting administration.'
+      },
+      'role-manager': {
+        title: 'Role Manager',
+        description: 'Modular role and permission manager for WordPress user access control.',
+        longDescription: 'Modular system to manage roles, users, per-page permissions, and custom fields in WordPress. Enables finer-grained access control and keeps site security organized, scalable, and easy to administer.'
+      },
+      'rest-api-toolkit': {
+        title: 'REST API Toolkit',
+        description: 'WordPress and WooCommerce API toolkit with auth, validation, docs and rate limiting.',
+        longDescription: 'REST infrastructure kit for WordPress and WooCommerce featuring custom routing, authentication, validation, rate limiting, logging, OpenAPI documentation, and API key management. Built to integrate external services and create more robust, secure API solutions.'
+      },
+      'E-Commerce': {
+        title: 'E-Commerce Platform for Icontec',
+        description: 'A modern, full-featured online marketplace with real-time inventory and payment processing.',
+        longDescription: 'Built a comprehensive e-commerce solution featuring real-time inventory management, secure payment processing with Stripe, advanced search and filtering, order tracking, and an admin dashboard. The platform handles thousands of concurrent users with optimized performance and caching strategies.'
       }
     },
     contact: {
@@ -276,6 +326,56 @@ export const translations = {
         title: 'Plataforma de E-Commerce para Icontec',
         description: 'Una moderna plataforma de comercio electrónico con inventario en tiempo real y procesamiento de pagos.',
         longDescription: 'Construí una solución de e-commerce integral con gestión de inventario en tiempo real, procesamiento de pagos seguro, búsqueda y filtros avanzados, seguimiento de pedidos y un panel de administración.'
+      },
+      'custom-admin': {
+        title: 'Custom Admin & White Label',
+        description: 'Panel de administración de WordPress marca blanca con personalizaciones por rol y branding de login.',
+        longDescription: 'Plugin para personalizar la experiencia del administrador de WordPress con marca blanca, branding del login, ocultación de menús por rol y ajustes visuales del panel. Diseñado para clientes que requieren un entorno más profesional, privado y orientado a su identidad corporativa.'
+      },
+      'cpt-builder': {
+        title: 'Easy CPT & Taxonomy Builder',
+        description: 'Herramienta visual para crear Custom Post Types y taxonomías sin escribir código manual.',
+        longDescription: 'Sistema visual para crear Custom Post Types, taxonomías y configuraciones de contenido en WordPress sin depender de snippets manuales. Optimiza el desarrollo para sitios con estructuras complejas y facilita la administración para clientes no técnicos.'
+      },
+      'performance': {
+        title: 'Smart Performance & Optimizer',
+        description: 'Plugin de rendimiento para lazy loading, control de scripts y limpieza de base de datos.',
+        longDescription: 'Complemento de optimización para WordPress con lazy load de videos e iframes, control de scripts innecesarios y limpieza segura de la base de datos. Su objetivo es mejorar tiempos de carga y mantener el sitio más liviano sin afectar la experiencia del usuario.'
+      },
+      'security': {
+        title: 'Core Security & Login Protector',
+        description: 'Plugin de seguridad para proteger el login, ocultar URLs de acceso y bloquear fuerza bruta.',
+        longDescription: 'Plugin de seguridad para WordPress enfocado en endurecer la capa básica del sitio: ocultar el login, bloquear enumeración de usuarios, mitigar ataques de fuerza bruta y reforzar la protección del acceso administrativo con medidas sencillas y eficaces.'
+      },
+      'seo': {
+        title: 'Simple SEO & Meta Manager',
+        description: 'Plugin SEO para gestionar títulos, meta descripciones y etiquetas Open Graph desde el editor.',
+        longDescription: 'Herramienta para gestionar SEO on-page en WordPress desde el editor de bloques: títulos SEO, meta descriptions, Open Graph y Twitter Cards. Permite controlar el posicionamiento básico y la vista previa de contenido sin añadir complejidad al flujo editorial.'
+      },
+      'smtp-mailer': {
+        title: 'SMTP & Email Logger',
+        description: 'Herramienta de envío SMTP y registro de correos para fiabilidad y monitoreo en WordPress.',
+        longDescription: 'Plugin para enviar correos desde WordPress a través de SMTP y registrar cada envío para auditoría, diagnóstico y validación operativa. Permite controlar la entrega de notificaciones, errores y la reputación del dominio sin depender de configuraciones manuales complejas.'
+      },
+      'maintenance-mode': {
+        title: 'Icontec Maintenance Mode',
+        description: 'Página de mantenimiento personalizada con programación, roles y soporte multilenguaje.',
+        longDescription: 'Plugin para activar una página de mantenimiento personalizada con roles permitidos, programación por cron, soporte multilenguaje y personalización visual. Ideal para mantenimiento técnico, lanzamiento de sitios o cambios de infraestructura sin interrumpir la administración.'
+      },
+      'role-manager': {
+        title: 'Role Manager',
+        description: 'Gestor modular de roles y permisos para el control de acceso de usuarios en WordPress.',
+        longDescription: 'Sistema modular para gestionar roles, usuarios, permisos por página y campos personalizados en WordPress. Permite controlar accesos con mayor precisión y mantener la seguridad del sitio organizado, escalable y fácil de administrar.'
+      },
+      'rest-api-toolkit': {
+        title: 'REST API Toolkit',
+        description: 'Kit de infraestructura REST para WordPress y WooCommerce con autenticación, validación, docs y rate limiting.',
+        longDescription: 'Kit de infraestructura REST para WordPress y WooCommerce con enrutamiento propio, autenticación, validación, rate limiting, logging, documentación OpenAPI y gestión de API keys. Diseñado para integrar servicios externos y crear soluciones con APIs más robustas y seguras.'
+      },
+      'E-Commerce': {
+        title: 'Plataforma de E-Commerce para Icontec',
+        description: 'Una moderna plataforma de comercio electrónico con inventario en tiempo real y procesamiento de pagos.',
+        longDescription: 'Construí una solución de e-commerce integral con gestión de inventario en tiempo real, procesamiento de pagos seguro, búsqueda y filtros avanzados, seguimiento de pedidos y un panel de administración.'
       }
     },
     experience: [
@@ -311,4 +411,13 @@ export function getTranslation(lang: Language, key: string): any {
 
 export function formatMessage(template: string, params: Record<string, any>): string {
   return template.replace(/\{(\w+)\}/g, (_, key) => params[key]?.toString() || '')
+}
+
+export function translateOrFallback(
+  t: (key: string) => string,
+  key: string,
+  fallback: string
+): string {
+  const translated = t(key)
+  return translated === key ? fallback : translated
 }

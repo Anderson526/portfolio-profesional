@@ -8,11 +8,12 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useKV } from '@github/spark/hooks'
 import { useLanguage } from '@/hooks/use-language'
+import { translateOrFallback } from '@/lib/i18n'
 import { ProjectCard, Project as ProjectType } from './ProjectCard'
 import logoAc from '@/img/projectsimg/logo_ac.png'
-import icontecWebsite from '@/img/projectsimg/icontec_website.png'
+import icontecWebsite from '@/img/projectsimg/icontecwebsite.png'
 
-const SAMPLE_PROJECTS: ProjectType[] = [
+export const SAMPLE_PROJECTS: ProjectType[] = [
   {
     id: 'custom-admin',
     title: 'Custom Admin & White Label',
@@ -182,16 +183,16 @@ export function Projects() {
                 <div className="w-full h-56 overflow-hidden rounded-md mb-4">
                   <img
                     src={selectedProject.imageUrl}
-                    alt={t(`projectsData.${selectedProject.id}.title`) || selectedProject.title}
+                    alt={translateOrFallback(t, `projectsData.${selectedProject.id}.title`, selectedProject.title)}
                     className="w-full h-full object-cover"
                   />
                 </div>
               )}
 
               <DialogHeader>
-                <DialogTitle className="text-3xl font-bold">{t(`projectsData.${selectedProject.id}.title`) || selectedProject.title}</DialogTitle>
+                <DialogTitle className="text-3xl font-bold">{translateOrFallback(t, `projectsData.${selectedProject.id}.title`, selectedProject.title)}</DialogTitle>
                 <DialogDescription className="text-muted-foreground text-base mt-2">
-                  {t(`projectsData.${selectedProject.id}.description`) || selectedProject.description}
+                  {translateOrFallback(t, `projectsData.${selectedProject.id}.description`, selectedProject.description)}
                 </DialogDescription>
               </DialogHeader>
 
@@ -199,7 +200,7 @@ export function Projects() {
                 <div>
                   <h4 className="text-lg font-semibold mb-3">{t('projects.aboutProject')}</h4>
                   <p className="text-muted-foreground leading-relaxed">
-                    {t(`projectsData.${selectedProject.id}.longDescription`) || selectedProject.longDescription}
+                    {translateOrFallback(t, `projectsData.${selectedProject.id}.longDescription`, selectedProject.longDescription)}
                   </p>
                 </div>
 

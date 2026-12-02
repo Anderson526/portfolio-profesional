@@ -14,22 +14,12 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { ProjectCard } from './ProjectCard'
+import { ProjectCard, Project } from './ProjectCard'
+import { SAMPLE_PROJECTS } from './Projects'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useKV } from '@github/spark/hooks'
 import { useLanguage } from '@/hooks/use-language'
-import icontecWebsite from '@/img/projectsimg/icontecwebsite.png'
-
-interface Project {
-  id: string
-  title: string
-  description: string
-  longDescription: string
-  technologies: string[]
-  githubUrl: string
-  liveUrl: string
-  imageUrl?: string
-}
+import { translateOrFallback } from '@/lib/i18n'
 
 type SortOption = 'newest' | 'oldest' | 'a-z' | 'z-a'
 
@@ -39,19 +29,6 @@ interface AllProjectsPageProps {
 
 export function AllProjectsPage({ onClose }: AllProjectsPageProps) {
   const [projects, setProjects] = useKV<Project[]>('portfolio-projects', [])
-  
-  const SAMPLE_PROJECTS: Project[] = [
-    {
-      id: '1',
-      title: 'E-Commerce Platform for Icontec',
-      description: 'A modern, full-featured online marketplace with real-time inventory and payment processing.',
-      longDescription: 'Built a comprehensive e-commerce solution featuring real-time inventory management, secure payment processing with Stripe, advanced search and filtering, order tracking, and an admin dashboard.',
-      technologies: ['WordPress', 'WooCommerce', 'PHP', 'MySQL'],
-      githubUrl: 'https://github.com',
-      liveUrl: 'https://tienda.icontec.org/',
-      imageUrl: icontecWebsite
-    }
-  ]
 
   useEffect(() => {
     if (!projects || projects.length === 0) {
@@ -80,12 +57,17 @@ export function AllProjectsPage({ onClose }: AllProjectsPageProps) {
 
     if (searchQuery) {
       const query = searchQuery.toLowerCase()
-      filtered = filtered.filter(project =>
-        project.title.toLowerCase().includes(query) ||
-        project.description.toLowerCase().includes(query) ||
-        project.longDescription.toLowerCase().includes(query) ||
-        project.technologies.some(tech => tech.toLowerCase().includes(query))
-      )
+      filtered = filtered.filter(project => {
+        const title = translateOrFallback(t, `projectsData.${project.id}.title`, project.title)
+        const description = translateOrFallback(t, `projectsData.${project.id}.description`, project.description)
+        const longDescription = translateOrFallback(t, `projectsData.${project.id}.longDescription`, project.longDescription)
+        return (
+          title.toLowerCase().includes(query) ||
+          description.toLowerCase().includes(query) ||
+          longDescription.toLowerCase().includes(query) ||
+          project.technologies.some(tech => tech.toLowerCase().includes(query))
+        )
+      })
     }
 
     if (selectedTech) {
@@ -96,21 +78,31 @@ export function AllProjectsPage({ onClose }: AllProjectsPageProps) {
 
     filtered.sort((a, b) => {
       switch (sortBy) {
-        case 'newest':
-          return Number(b.id) - Number(a.id)
-        case 'oldest':
-          return Number(a.id) - Number(b.id)
-        case 'a-z':
-          return a.title.localeCompare(b.title)
-        case 'z-a':
-          return b.title.localeCompare(a.title)
+        case 'newest': {
+          const diff = Number(b.id) - Number(a.id)
+          return Number.isNaN(diff) ? 0 : diff
+        }
+        case 'oldest': {
+          const diff = Number(a.id) - Number(b.id)
+          return Number.isNaN(diff) ? 0 : diff
+        }
+        case 'a-z': {
+          const titleA = translateOrFallback(t, `projectsData.${a.id}.title`, a.title)
+          const titleB = translateOrFallback(t, `projectsData.${b.id}.title`, b.title)
+          return titleA.localeCompare(titleB)
+        }
+        case 'z-a': {
+          const titleA = translateOrFallback(t, `projectsData.${a.id}.title`, a.title)
+          const titleB = translateOrFallback(t, `projectsData.${b.id}.title`, b.title)
+          return titleB.localeCompare(titleA)
+        }
         default:
           return 0
       }
     })
 
     return filtered
-  }, [projects, searchQuery, selectedTech, sortBy])
+  }, [projects, searchQuery, selectedTech, sortBy, t])
 
   const projectCount = filteredAndSortedProjects.length
   const totalCount = projects?.length || 0
@@ -279,16 +271,16 @@ export function AllProjectsPage({ onClose }: AllProjectsPageProps) {
                   <div className="w-full h-56 overflow-hidden rounded-md mb-4">
                     <img
                       src={selectedProject.imageUrl}
-                      alt={t(`projectsData.${selectedProject.id}.title`) || selectedProject.title}
+                      alt={translateOrFallback(t, `projectsData.${selectedProject.id}.title`, selectedProject.title)}
                       className="w-full h-full object-cover"
                     />
                   </div>
                 )}
 
                 <DialogHeader>
-                  <DialogTitle className="text-3xl font-bold">{t(`projectsData.${selectedProject.id}.title`) || selectedProject.title}</DialogTitle>
+                  <DialogTitle className="text-3xl font-bold">{translateOrFallback(t, `projectsData.${selectedProject.id}.title`, selectedProject.title)}</DialogTitle>
                   <DialogDescription className="text-muted-foreground text-base mt-2">
-                    {t(`projectsData.${selectedProject.id}.description`) || selectedProject.description}
+                    {translateOrFallback(t, `projectsData.${selectedProject.id}.description`, selectedProject.description)}
                   </DialogDescription>
                 </DialogHeader>
 
@@ -296,7 +288,7 @@ export function AllProjectsPage({ onClose }: AllProjectsPageProps) {
                   <div>
                     <h4 className="text-lg font-semibold mb-3">{t('projects.aboutProject')}</h4>
                     <p className="text-muted-foreground leading-relaxed">
-                      {t(`projectsData.${selectedProject.id}.longDescription`) || selectedProject.longDescription}
+                      {translateOrFallback(t, `projectsData.${selectedProject.id}.longDescription`, selectedProject.longDescription)}
                     </p>
                   </div>
 
